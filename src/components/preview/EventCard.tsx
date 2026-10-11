@@ -61,7 +61,8 @@ export const EventCard = ({
           gap: `${cfg.gapTimeToTitle}px`,
         }}
       >
-        <div className="flex flex-wrap items-baseline gap-x-1 gap-y-0.5">
+        {/* Container text: inline cu wrap natural */}
+        <div className="leading-snug">
           <span
             className="font-bold tracking-tight inline"
             style={{ 
@@ -73,9 +74,10 @@ export const EventCard = ({
           </span>
 
           {trimmedFeature && (
-            <>
+            /* Bloc atomic indivizibil: dacă nu încape tot lângă titlu, cade întreg pe rândul următor */
+            <span className="inline-block whitespace-nowrap pl-1.5 align-baseline">
               <span
-                className="font-bold select-none inline"
+                className="font-bold select-none pr-1 inline"
                 style={{ 
                   fontSize: `${cfg.slashFontSize}px`,
                   color: activeSlashColor,
@@ -92,7 +94,7 @@ export const EventCard = ({
               >
                 {trimmedFeature}
               </span>
-            </>
+            </span>
           )}
         </div>
 
