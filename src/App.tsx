@@ -29,8 +29,10 @@ export default function App() {
     handleStartDateChange,
     handleIncludeYearToggle,
     handleThemeChange,
+    toggleDayEnabled,
     updateEvent,
     addEvent,
+    addEventFromTemplate,
     deleteEvent,
     importFromExcel,
     importStatus,
@@ -290,8 +292,10 @@ export default function App() {
               onStartDateChange={handleStartDateChange}
               onIncludeYearChange={handleIncludeYearToggle}
               onThemeChange={handleThemeChange}
+              onToggleDayEnabled={toggleDayEnabled}
               onUpdateEvent={updateEvent}
               onAddEvent={addEvent}
+              onAddEventFromTemplate={addEventFromTemplate}
               onDeleteEvent={deleteEvent}
               paginationControls={paginationControls}
               exportControls={exportControls}

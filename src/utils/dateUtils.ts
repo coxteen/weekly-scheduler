@@ -41,6 +41,25 @@ export function generateWeekDaysFromStartDate(
   });
 }
 
+export function getEffectiveScheduleRange(
+  days: DaySchedule[],
+  fallbackStartDate: string
+): { startDate: string; endDate: string } {
+  const activeDays = days.filter((d) => d.isEnabled);
+
+  if (activeDays.length === 0) {
+    return {
+      startDate: fallbackStartDate,
+      endDate: calculateWeekEndDate(fallbackStartDate),
+    };
+  }
+
+  return {
+    startDate: activeDays[0].date,
+    endDate: activeDays[activeDays.length - 1].date,
+  };
+}
+
 export function formatPeriodHeader(
   startDateStr: string,
   endDateStr: string,
@@ -57,8 +76,14 @@ export function formatPeriodHeader(
     const startYear = getYear(start);
     const endYear = getYear(end);
 
+    const sameDay = startDateStr === endDateStr;
     const sameMonth = isSameMonth(start, end);
     const sameYear = isSameYear(start, end);
+
+    if (sameDay) {
+      const yearPart = includeYear ? ` ${startYear}` : '';
+      return `${startDay} ${startMonth}${yearPart}`;
+    }
 
     if (sameMonth) {
       const yearPart = includeYear ? ` ${endYear}` : '';
@@ -84,4 +109,4 @@ export function calculateWeekEndDate(startDateStr: string): string {
   } catch {
     return startDateStr;
   }
-} 
+}

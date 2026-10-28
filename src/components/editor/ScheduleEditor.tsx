@@ -5,14 +5,17 @@ import { ScheduleSettings } from './ScheduleSettings';
 import { DayEditor } from './DayEditor';
 import type { WeeklyScheduleConfig, ScheduleTheme, ScheduleEvent } from '../../types/schedule';
 import type { ImportStatus } from '../../hooks/useScheduleManager';
+import type { EventTemplate } from '../../utils/eventTemplatesService';
 
 interface ScheduleEditorProps {
   schedule: WeeklyScheduleConfig;
   onStartDateChange: (date: string) => void;
   onIncludeYearChange?: (include: boolean) => void;
   onThemeChange: (theme: ScheduleTheme) => void;
+  onToggleDayEnabled: (dayId: string) => void;
   onUpdateEvent: (dayId: string, eventId: string, fields: Partial<ScheduleEvent>) => void;
   onAddEvent: (dayId: string) => void;
+  onAddEventFromTemplate?: (dayId: string, template: EventTemplate, customTime?: string) => void;
   onDeleteEvent: (dayId: string, eventId: string) => void;
   onImportExcel?: (file: File) => void;
   onResetSchedule?: () => void;
@@ -26,8 +29,10 @@ export const ScheduleEditor = ({
   onStartDateChange,
   onIncludeYearChange,
   onThemeChange,
+  onToggleDayEnabled,
   onUpdateEvent,
   onAddEvent,
+  onAddEventFromTemplate,
   onDeleteEvent,
   onImportExcel,
   onResetSchedule,
@@ -63,7 +68,9 @@ export const ScheduleEditor = ({
             day={day}
             isExpanded={expandedDay === day.id}
             onToggleExpand={() => setExpandedDay(expandedDay === day.id ? null : day.id)}
+            onToggleDayEnabled={onToggleDayEnabled}
             onAddEvent={onAddEvent}
+            onAddEventFromTemplate={onAddEventFromTemplate}
             onUpdateEvent={onUpdateEvent}
             onDeleteEvent={onDeleteEvent}
             onOpenEmojiPicker={(dayId, eventId, currentEmoji) =>

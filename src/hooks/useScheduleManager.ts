@@ -2,8 +2,8 @@ import { useState, useEffect, useRef } from 'react';
 import type { WeeklyScheduleConfig, ScheduleEvent, ScheduleTheme } from '../types/schedule';
 import {
   generateWeekDaysFromStartDate,
-  calculateWeekEndDate,
   getDefaultWeekStartDate,
+  getEffectiveScheduleRange,
 } from '../utils/dateUtils';
 import { parseExcelToSchedule } from '../utils/excelScheduleParser';
 import rawData from '../data/mockSchedule.json';
@@ -18,27 +18,31 @@ export interface ImportStatus {
 
 export function useScheduleManager() {
   const getInitialSchedule = (): WeeklyScheduleConfig => {
-    // 1. Verificăm mai întâi dacă avem salvat un program în localStorage
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
-        return JSON.parse(saved) as WeeklyScheduleConfig;
+        const parsed = JSON.parse(saved) as WeeklyScheduleConfig;
+        const range = getEffectiveScheduleRange(parsed.days, parsed.startDate);
+        return {
+          ...parsed,
+          startDate: range.startDate,
+          endDate: range.endDate,
+        };
       }
     } catch (e) {
       console.error('Nu s-au putut încărca datele din localStorage:', e);
     }
 
-    // 2. Fallback pe mockSchedule.json
     const defaultData = rawData as WeeklyScheduleConfig;
     const forestTheme = PRESET_THEMES.find((t) => t.id === 'forest') || defaultData.theme;
     const defaultStartDate = getDefaultWeekStartDate();
-    const defaultEndDate = calculateWeekEndDate(defaultStartDate);
     const initialDays = generateWeekDaysFromStartDate(defaultStartDate, defaultData.days);
+    const range = getEffectiveScheduleRange(initialDays, defaultStartDate);
 
     return {
       ...defaultData,
-      startDate: defaultStartDate,
-      endDate: defaultEndDate,
+      startDate: range.startDate,
+      endDate: range.endDate,
       includeYear: false,
       days: initialDays,
       theme: forestTheme,
@@ -52,7 +56,6 @@ export function useScheduleManager() {
     message: '',
   });
 
-  // Salvare automată în localStorage la orice actualizare de stare
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(schedule));
@@ -65,70 +68,63 @@ export function useScheduleManager() {
   scheduleRef.current = schedule;
 
   const importFromExcel = async (file: File): Promise<void> => {
-  setImportStatus({ state: 'loading', message: `Se procesează "${file.name}"...` });
+    setImportStatus({ state: 'loading', message: `Se procesează "${file.name}"...` });
 
-  try {
-    const buffer = await file.arrayBuffer();
+    try {
+      const buffer = await file.arrayBuffer();
+      const currentSchedule = scheduleRef.current;
+      const parsed = await parseExcelToSchedule(buffer, currentSchedule);
 
-    // 1. Parsăm fișierul folosind starea garantat actuală din ref
-    const currentSchedule = scheduleRef.current;
-    const parsed = await parseExcelToSchedule(buffer, currentSchedule);
+      const sanitizedDays = parsed.days.map((day) => ({
+        ...day,
+        events: day.events.map((ev, idx) => ({
+          ...ev,
+          id: ev.id && typeof ev.id === 'string' && ev.id.trim() !== ''
+            ? ev.id.trim()
+            : `ev-${day.id}-${idx}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+        })),
+      }));
 
-    // 2. Garantăm ID-uri unice pentru fiecare eveniment
-    const sanitizedDays = parsed.days.map((day) => ({
-      ...day,
-      events: day.events.map((ev, idx) => ({
-        ...ev,
-        id: ev.id && typeof ev.id === 'string' && ev.id.trim() !== ''
-          ? ev.id.trim()
-          : `ev-${day.id}-${idx}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-      })),
-    }));
+      const totalEvents = sanitizedDays.reduce((sum, d) => sum + d.events.length, 0);
 
-    const totalEvents = sanitizedDays.reduce((sum, d) => sum + d.events.length, 0);
+      if (totalEvents === 0) {
+        setImportStatus({
+          state: 'error',
+          message: 'Fișierul a fost citit, dar nu conține ateliere detectabile.',
+        });
+        return;
+      }
 
-    if (totalEvents === 0) {
+      const range = getEffectiveScheduleRange(sanitizedDays, currentSchedule.startDate);
+
+      const sanitizedSchedule: WeeklyScheduleConfig = {
+        ...currentSchedule,
+        ...parsed,
+        days: sanitizedDays,
+        theme: currentSchedule.theme,
+        startDate: range.startDate,
+        endDate: range.endDate,
+        includeYear: currentSchedule.includeYear,
+      };
+
+      setSchedule(sanitizedSchedule);
+      setImportStatus({
+        state: 'success',
+        message: `S-au importat și salvat cu succes ${totalEvents} evenimente!`,
+      });
+
+      setTimeout(() => {
+        setImportStatus((prev) => (prev.state === 'success' ? { state: 'idle', message: '' } : prev));
+      }, 3500);
+    } catch (error) {
+      console.error('[Excel Import Error]:', error);
       setImportStatus({
         state: 'error',
-        message: 'Fișierul a fost citit, dar nu conține ateliere detectabile.',
+        message: error instanceof Error ? error.message : 'Eroare la parsarea fișierului.',
       });
-      return;
     }
+  };
 
-    // 3. Păstrăm tema și setările de dată curente, actualizând doar zilele importate
-    const sanitizedSchedule: WeeklyScheduleConfig = {
-      ...currentSchedule,
-      ...parsed,
-      days: sanitizedDays,
-      // Ne asigurăm că tema și setările selectate de utilizator nu sunt suprascrise eronat
-      theme: currentSchedule.theme,
-      startDate: currentSchedule.startDate,
-      endDate: currentSchedule.endDate,
-      includeYear: currentSchedule.includeYear,
-    };
-
-    // 4. Actualizare atomică
-    setSchedule(sanitizedSchedule);
-
-    setImportStatus({
-      state: 'success',
-      message: `S-au importat și salvat cu succes ${totalEvents} evenimente!`,
-    });
-
-    setTimeout(() => {
-      setImportStatus((prev) => (prev.state === 'success' ? { state: 'idle', message: '' } : prev));
-    }, 3500);
-
-  } catch (error) {
-    console.error('[Excel Import Error]:', error);
-    setImportStatus({
-      state: 'error',
-      message: error instanceof Error ? error.message : 'Eroare la parsarea fișierului.',
-    });
-  }
-};
-
-  // Resetare completă la mockSchedule.json
   const resetToDefaultSchedule = () => {
     try {
       localStorage.removeItem(STORAGE_KEY);
@@ -139,13 +135,13 @@ export function useScheduleManager() {
     const defaultData = rawData as WeeklyScheduleConfig;
     const forestTheme = PRESET_THEMES.find((t) => t.id === 'forest') || defaultData.theme;
     const defaultStartDate = getDefaultWeekStartDate();
-    const defaultEndDate = calculateWeekEndDate(defaultStartDate);
     const initialDays = generateWeekDaysFromStartDate(defaultStartDate, defaultData.days);
+    const range = getEffectiveScheduleRange(initialDays, defaultStartDate);
 
     const freshSchedule: WeeklyScheduleConfig = {
       ...defaultData,
-      startDate: defaultStartDate,
-      endDate: defaultEndDate,
+      startDate: range.startDate,
+      endDate: range.endDate,
       includeYear: false,
       days: initialDays,
       theme: forestTheme,
@@ -165,12 +161,29 @@ export function useScheduleManager() {
   const handleStartDateChange = (newStartDate: string) => {
     setSchedule((prev) => {
       const updatedDays = generateWeekDaysFromStartDate(newStartDate, prev.days);
-      const newEndDate = calculateWeekEndDate(newStartDate);
+      const range = getEffectiveScheduleRange(updatedDays, newStartDate);
 
       return {
         ...prev,
-        startDate: newStartDate,
-        endDate: newEndDate,
+        startDate: range.startDate,
+        endDate: range.endDate,
+        days: updatedDays,
+      };
+    });
+  };
+
+  const toggleDayEnabled = (dayId: string) => {
+    setSchedule((prev) => {
+      const updatedDays = prev.days.map((day) =>
+        day.id === dayId ? { ...day, isEnabled: !day.isEnabled } : day
+      );
+
+      const range = getEffectiveScheduleRange(updatedDays, prev.startDate);
+
+      return {
+        ...prev,
+        startDate: range.startDate,
+        endDate: range.endDate,
         days: updatedDays,
       };
     });
@@ -191,19 +204,19 @@ export function useScheduleManager() {
   };
 
   const updateEvent = (dayId: string, eventId: string, updatedFields: Partial<ScheduleEvent>) => {
-  setSchedule((prev) => ({
-    ...prev,
-    days: prev.days.map((day) => {
-      if (day.id !== dayId) return day;
-      return {
-        ...day,
-        events: day.events.map((ev) =>
-          ev.id === eventId ? { ...ev, ...updatedFields } : ev
-        ),
-      };
-    }),
-  }));
-};
+    setSchedule((prev) => ({
+      ...prev,
+      days: prev.days.map((day) => {
+        if (day.id !== dayId) return day;
+        return {
+          ...day,
+          events: day.events.map((ev) =>
+            ev.id === eventId ? { ...ev, ...updatedFields } : ev
+          ),
+        };
+      }),
+    }));
+  };
 
   const addEvent = (dayId: string) => {
     const newEvent: ScheduleEvent = {
@@ -233,6 +246,28 @@ export function useScheduleManager() {
     }));
   };
 
+  const addEventFromTemplate = (
+    dayId: string,
+    template: { title: string; feature: string; emoji: string; defaultTime?: string },
+    customTime?: string
+  ) => {
+    const newEvent: ScheduleEvent = {
+      id: `e-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      title: template.title,
+      feature: template.feature,
+      time: customTime || template.defaultTime || '18:00 - 20:00',
+      emoji: template.emoji,
+      isHighlighted: false,
+    };
+
+    setSchedule((prev) => ({
+      ...prev,
+      days: prev.days.map((day) =>
+        day.id === dayId ? { ...day, events: [...day.events, newEvent] } : day
+      ),
+    }));
+  };
+
   return {
     schedule,
     importStatus,
@@ -241,8 +276,10 @@ export function useScheduleManager() {
     handleStartDateChange,
     handleIncludeYearToggle,
     handleThemeChange,
+    toggleDayEnabled,
     updateEvent,
     addEvent,
+    addEventFromTemplate,
     deleteEvent,
   };
 }

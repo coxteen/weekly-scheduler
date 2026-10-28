@@ -13,21 +13,33 @@ export function paginateScheduleDays(
   days: DaySchedule[],
   targetSlideCount: SlideCount = 2
 ): SchedulePage[] {
-  if (days.length === 0) return [];
+  const visibleDays = days.filter((d) => d.isEnabled);
+
+  if (visibleDays.length === 0) return [];
+
+  if (targetSlideCount === 1) {
+    return [
+      {
+        pageNumber: 1,
+        totalPages: 1,
+        days: visibleDays,
+        totalEvents: visibleDays.reduce((acc, d) => acc + d.events.length, 0),
+      },
+    ];
+  }
 
   let chunkedDays: DaySchedule[][] = [];
 
-  switch (targetSlideCount) {
-    case 2:
-      chunkedDays = [days.slice(0, 3), days.slice(3, 7)];
-      break;
-
-    case 3:
-      chunkedDays = [days.slice(0, 2), days.slice(2, 4), days.slice(4, 7)];
-      break;
-
-    default:
-      chunkedDays = [days.slice(0, 3), days.slice(3, 7)];
+  if (targetSlideCount === 2) {
+    const midpoint = Math.ceil(visibleDays.length / 2);
+    chunkedDays = [visibleDays.slice(0, midpoint), visibleDays.slice(midpoint)];
+  } else if (targetSlideCount === 3) {
+    const chunkSize = Math.ceil(visibleDays.length / 3);
+    chunkedDays = [
+      visibleDays.slice(0, chunkSize),
+      visibleDays.slice(chunkSize, chunkSize * 2),
+      visibleDays.slice(chunkSize * 2),
+    ];
   }
 
   const validPages = chunkedDays.filter((slice) => slice.length > 0);
