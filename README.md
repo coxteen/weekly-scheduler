@@ -13,7 +13,7 @@
 </div>
 
 <p align="center">
-  <img src="/assets/demo.gif" alt="Weekly Scheduler interface preview" width="960">
+  <img src="/assets/demo.gif" alt="Weekly Scheduler interface preview" width="860">
 </p>
 
 ---
