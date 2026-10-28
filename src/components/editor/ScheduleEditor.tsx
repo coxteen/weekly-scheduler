@@ -5,7 +5,11 @@ import { ScheduleSettings } from './ScheduleSettings';
 import { DayEditor } from './DayEditor';
 import type { WeeklyScheduleConfig, ScheduleTheme, ScheduleEvent } from '../../types/schedule';
 import type { ImportStatus } from '../../hooks/useScheduleManager';
-import type { EventTemplate } from '../../utils/eventTemplatesService';
+import {
+  loadStoredEventTemplates,
+  saveStoredEventTemplates,
+  type EventTemplate,
+} from '../../utils/eventTemplatesService';
 
 interface ScheduleEditorProps {
   schedule: WeeklyScheduleConfig;
@@ -47,6 +51,29 @@ export const ScheduleEditor = ({
     currentEmoji: string;
   } | null>(null);
 
+  // Stare globală partajată pentru toate zilele săptămânii
+  const [templates, setTemplates] = useState<EventTemplate[]>(() => loadStoredEventTemplates());
+
+  const handleSaveTemplate = (event: ScheduleEvent) => {
+    if (!event.title.trim()) return;
+    const newTmpl: EventTemplate = {
+      id: `tmpl-${Date.now()}`,
+      title: event.title,
+      feature: event.feature || '',
+      emoji: event.emoji || '✨',
+      defaultTime: event.time || '18:00 - 20:00',
+    };
+    const next = [...templates, newTmpl];
+    setTemplates(next);
+    saveStoredEventTemplates(next);
+  };
+
+  const handleDeleteTemplate = (templateId: string, templateTitle: string) => {
+    const next = templates.filter((t) => t.id !== templateId);
+      setTemplates(next);
+      saveStoredEventTemplates(next);
+  };
+
   return (
     <div className="w-full flex flex-col gap-7">
       <ScheduleSettings
@@ -66,11 +93,14 @@ export const ScheduleEditor = ({
           <DayEditor
             key={day.id}
             day={day}
+            templates={templates}
             isExpanded={expandedDay === day.id}
             onToggleExpand={() => setExpandedDay(expandedDay === day.id ? null : day.id)}
             onToggleDayEnabled={onToggleDayEnabled}
             onAddEvent={onAddEvent}
             onAddEventFromTemplate={onAddEventFromTemplate}
+            onSaveTemplate={handleSaveTemplate}
+            onDeleteTemplate={handleDeleteTemplate}
             onUpdateEvent={onUpdateEvent}
             onDeleteEvent={onDeleteEvent}
             onOpenEmojiPicker={(dayId, eventId, currentEmoji) =>

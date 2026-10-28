@@ -13,7 +13,7 @@
 </div>
 
 <p align="center">
-  <img src="./src/assets/hero.png" alt="Weekly Scheduler interface preview" width="960">
+  <img src="/assets/demo.gif" alt="Weekly Scheduler interface preview" width="960">
 </p>
 
 ---
@@ -27,6 +27,8 @@ The current build supports:
 - managing a weekly date range and enabled days
 - editing events inline for each day
 - importing schedule data from Excel files
+- saving frequently used events as reusable favorites
+- choosing Apple-style emojis from a searchable, categorized picker
 - styling the board with preset color themes
 - customizing poster layout spacing and typography
 - switching between 2-slide and 3-slide output layouts
@@ -42,6 +44,9 @@ The current build supports:
 - choose the week start date and optional year display
 - generate a structured daily grid for the selected week
 - add, edit, remove, and highlight events per day
+- save an event as a favorite template and quickly add it to another day
+- set or adjust the time when adding an event from a favorite
+- include a custom emoji using the searchable, categorized Apple emoji picker
 - keep the schedule state stored automatically in `localStorage`
 - reset back to the default mock schedule at any time
 
@@ -51,6 +56,20 @@ The current build supports:
 - parse event rows into the app’s structured weekly model
 - keep import status feedback for success and parsing errors
 - use the imported schedule immediately in the editor and preview
+
+### Event favorites
+
+- save an existing event’s title, subtitle, emoji, and default time as a reusable template
+- add favorite templates from each day’s Quick Add menu
+- override the template’s default time before adding it
+- remove templates from the favorites list; built-in examples are available when no custom list is saved
+- store favorite templates in browser `localStorage`
+
+### Emoji picker
+
+- search the emoji library by name or character
+- browse emojis by category
+- display Apple-style emoji artwork in the event editor and picker
 
 ### Poster / export tooling
 
@@ -79,9 +98,9 @@ The current build supports:
 | Styling | Tailwind CSS |
 | Date logic | date-fns |
 | Icons | lucide-react |
-| Export / rendering | html2canvas, jsPDF |
+| Image and PDF export | html-to-image, jsPDF |
 | Excel import | ExcelJS |
-| UI polish | custom poster presets and themed schedule styling |
+| Emoji picker | emoji-datasource-apple |
 
 ---
 
@@ -92,14 +111,14 @@ The current build supports:
 ├── src/
 │   ├── App.tsx                     # main app shell and state orchestration
 │   ├── components/
-│   │   ├── editor/                 # date settings, event editing, day management
+│   │   ├── editor/                 # schedule editing, favorites, and emoji picker
 │   │   ├── preview/                # slide board rendering and export controls
 │   │   └── settings/               # poster settings and preset manager
 │   ├── constants/                  # default poster settings and UI theme tokens
-│   ├── data/                       # mock schedule data, theme definitions, sample imports
+│   ├── data/                       # mock schedule data and theme definitions
 │   ├── hooks/                      # scheduling logic and persistence hook
 │   ├── types/                      # shared TypeScript models
-│   ├── utils/                      # date helpers, storage utilities, export services, Excel parser
+│   ├── utils/                      # date, storage, export, emoji, and Excel parsing utilities
 │   ├── assets/                     # interface images and app assets
 │   ├── main.tsx                   # app entry point
 │   └── index.css                  # global styling
@@ -108,8 +127,7 @@ The current build supports:
 ├── vite.config.ts
 ├── README.md
 ├── LICENSE
-├── public/
-└── src/data/schedule.xlsx
+└── public/
 ```
 
 ---
@@ -151,11 +169,11 @@ npm run build
 
 ## Current implementation notes
 
-This project is intentionally frontend-only and does not require a backend or external API keys for local use. The app keeps schedule data in browser storage, supports quick iteration, and is designed for fast event planning and presentation-quality output.
+This project is frontend-only and does not require a backend or external API keys for local use. The schedule, poster preferences, and favorite event templates are stored in the browser. Imported Excel schedules and exported files are handled locally by the app.
 
 ---
 
 ## License & author
 
 - Author: [Costin Ghiujan](https://github.com/coxteen)
-- License: Released unde the [MIT License](LICENSE).
+- License: Released under the [MIT License](LICENSE).

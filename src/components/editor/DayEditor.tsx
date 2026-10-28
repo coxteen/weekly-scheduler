@@ -14,19 +14,18 @@ import {
   X,
 } from 'lucide-react';
 import type { DaySchedule, ScheduleEvent } from '../../types/schedule';
-import {
-  loadStoredEventTemplates,
-  saveStoredEventTemplates,
-  type EventTemplate,
-} from '../../utils/eventTemplatesService';
+import type { EventTemplate } from '../../utils/eventTemplatesService';
 
 interface DayEditorProps {
   day: DaySchedule;
   isExpanded: boolean;
+  templates: EventTemplate[];
   onToggleExpand: () => void;
   onToggleDayEnabled: (dayId: string) => void;
   onAddEvent: (dayId: string) => void;
   onAddEventFromTemplate?: (dayId: string, template: EventTemplate, customTime?: string) => void;
+  onSaveTemplate: (event: ScheduleEvent) => void;
+  onDeleteTemplate: (templateId: string, templateTitle: string) => void;
   onUpdateEvent: (dayId: string, eventId: string, fields: Partial<ScheduleEvent>) => void;
   onDeleteEvent: (dayId: string, eventId: string) => void;
   onOpenEmojiPicker: (dayId: string, eventId: string, currentEmoji: string) => void;
@@ -35,33 +34,20 @@ interface DayEditorProps {
 export const DayEditor = ({
   day,
   isExpanded,
+  templates,
   onToggleExpand,
   onToggleDayEnabled,
   onAddEvent,
   onAddEventFromTemplate,
+  onSaveTemplate,
+  onDeleteTemplate,
   onUpdateEvent,
   onDeleteEvent,
   onOpenEmojiPicker,
 }: DayEditorProps) => {
   const [showQuickMenu, setShowQuickMenu] = useState(false);
-  const [templates, setTemplates] = useState<EventTemplate[]>(() => loadStoredEventTemplates());
   const [quickTime, setQuickTime] = useState('');
   const [selectedTemplate, setSelectedTemplate] = useState<EventTemplate | null>(null);
-
-  const handleSaveAsTemplate = (event: ScheduleEvent) => {
-    if (!event.title.trim()) return;
-    const newTmpl: EventTemplate = {
-      id: `tmpl-${Date.now()}`,
-      title: event.title,
-      feature: event.feature || '',
-      emoji: event.emoji || '✨',
-      defaultTime: event.time || '18:00 - 20:00',
-    };
-    const next = [...templates, newTmpl];
-    setTemplates(next);
-    saveStoredEventTemplates(next);
-    alert(`"${event.title}" a fost salvat în lista de evenimente favorite!`);
-  };
 
   const handleApplyTemplate = (tmpl: EventTemplate) => {
     if (onAddEventFromTemplate) {
@@ -74,16 +60,12 @@ export const DayEditor = ({
     setQuickTime('');
   };
 
-  const handleDeleteTemplate = (e: React.MouseEvent, templateId: string, templateTitle: string) => {
+  const handleRemoveTemplate = (e: React.MouseEvent, templateId: string, templateTitle: string) => {
     e.stopPropagation();
-    if (confirm(`Sigur vrei să elimini "${templateTitle}" din lista de favorite?`)) {
-      const next = templates.filter((t) => t.id !== templateId);
-      setTemplates(next);
-      saveStoredEventTemplates(next);
-      if (selectedTemplate?.id === templateId) {
-        setSelectedTemplate(null);
-        setQuickTime('');
-      }
+    onDeleteTemplate(templateId, templateTitle);
+    if (selectedTemplate?.id === templateId) {
+      setSelectedTemplate(null);
+      setQuickTime('');
     }
   };
 
@@ -118,7 +100,6 @@ export const DayEditor = ({
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
-          {/* Buton TOGGLE VIZIBILITATE */}
           <button
             type="button"
             onClick={(e) => {
@@ -145,7 +126,7 @@ export const DayEditor = ({
         </div>
       </div>
 
-      {/* Corp Zi (evenimente) */}
+      {/* Corp Zi */}
       {isExpanded && (
         <div className="p-4 border-t border-[#222234] flex flex-col gap-3.5">
           {day.events.length === 0 ? (
@@ -162,7 +143,7 @@ export const DayEditor = ({
                     : 'bg-[#1A1A28] border-[#2B2B3E]'
                 }`}
               >
-                {/* Rândul 1: Emoji + Titlu + Butoane PC */}
+                {/* Rândul 1 */}
                 <div className="flex items-center gap-2.5">
                   <button
                     type="button"
@@ -183,10 +164,11 @@ export const DayEditor = ({
                     className={`flex-1 text-xs md:text-sm font-bold border border-[#2F2F45] ${UI_THEME.radii.control} px-3 py-2 ${UI_THEME.backgrounds.input} ${UI_THEME.text.primary} outline-none ${UI_THEME.backgrounds.inputFocus}`}
                   />
 
+                  {/* Butoane PC */}
                   <div className="hidden md:flex items-center gap-1 shrink-0">
                     <button
                       type="button"
-                      onClick={() => handleSaveAsTemplate(event)}
+                      onClick={() => onSaveTemplate(event)}
                       className="p-2 rounded-lg text-neutral-400 hover:text-indigo-300 hover:bg-[#202030] transition-colors cursor-pointer"
                       title="Salvează ca șablon favorit"
                     >
@@ -225,10 +207,8 @@ export const DayEditor = ({
                   </div>
                 </div>
 
-                {/* Rândul 2: Feature & Oră */}
-                {/* Rândul 2: Feature & Oră */}
+                {/* Rândul 2 */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-                  {/* Grup 1: Subtitlu / Gazdă */}
                   <div className="flex items-center gap-2 w-full">
                     <input
                       type="text"
@@ -241,7 +221,6 @@ export const DayEditor = ({
                     />
                   </div>
 
-                  {/* Grup 2: Oră compactă + Butoane de acțiune aliniate */}
                   <div className="flex items-center justify-between gap-1.5 w-full min-w-0">
                     <input
                       type="text"
@@ -253,11 +232,11 @@ export const DayEditor = ({
                       className={`w-28 sm:w-36 md:w-auto md:flex-1 min-w-0 text-[11px] sm:text-xs border border-[#2F2F45] ${UI_THEME.radii.control} px-2 sm:px-3 py-2 ${UI_THEME.backgrounds.input} ${UI_THEME.text.primary} outline-none ${UI_THEME.backgrounds.inputFocus}`}
                     />
 
-                    {/* Butoane mobile (Favorite, Highlight, Șterge) - garantat în viewport */}
+                    {/* Butoane mobile */}
                     <div className="md:hidden flex items-center gap-1 shrink-0">
                       <button
                         type="button"
-                        onClick={() => handleSaveAsTemplate(event)}
+                        onClick={() => onSaveTemplate(event)}
                         title="Salvează ca favorit"
                         className="h-8 w-8 flex items-center justify-center rounded-lg text-neutral-400 hover:text-indigo-300 bg-[#202030] border border-[#2F2F45] active:scale-95 transition-all cursor-pointer"
                       >
@@ -296,7 +275,7 @@ export const DayEditor = ({
             ))
           )}
 
-          {/* ZONĂ BUTOANE: Adaugă Atelier + Quick Add Favorite */}
+          {/* Adăugare & Quick Add */}
           <div className="flex flex-col gap-2 pt-1">
             <div className="flex items-center gap-2">
               <button
@@ -322,8 +301,7 @@ export const DayEditor = ({
               </button>
             </div>
 
-            {/* Meniu Expandabil Quick Add */}
-            {/* Meniu Expandabil Quick Add */}
+            {/* Meniu Quick Add */}
             {showQuickMenu && (
               <div className="p-3 bg-[#11111a] border border-indigo-500/30 rounded-xl flex flex-col gap-2.5 animate-in fade-in duration-150">
                 <div className="flex items-center justify-between">
@@ -335,10 +313,9 @@ export const DayEditor = ({
                   </span>
                 </div>
 
-                {/* Lista de chips cu favorite */}
                 {templates.length === 0 ? (
                   <p className="text-xs text-neutral-500 italic py-1">
-                    Nu ai niciun șablon salvat. Poți adăuga apăsând pe pictograma de marcaj (Bookmark) din dreptul oricărui atelier existent.
+                    Nu ai niciun șablon salvat. Poți adăuga apăsând pe pictograma de marcaj (Bookmark) din dreptul oricărui atelier.
                   </p>
                 ) : (
                   <div className="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto pr-1">
@@ -360,10 +337,9 @@ export const DayEditor = ({
                           <span>{tmpl.emoji}</span>
                           <span>{tmpl.title}</span>
 
-                          {/* Buton ștergere șablon */}
                           <button
                             type="button"
-                            onClick={(e) => handleDeleteTemplate(e, tmpl.id, tmpl.title)}
+                            onClick={(e) => handleRemoveTemplate(e, tmpl.id, tmpl.title)}
                             title={`Șterge "${tmpl.title}" din favorite`}
                             className="ml-1 p-0.5 rounded-md text-neutral-500 hover:text-red-400 hover:bg-red-500/15 transition-colors cursor-pointer"
                           >
@@ -375,11 +351,8 @@ export const DayEditor = ({
                   </div>
                 )}
 
-                {/* Confirmare șablon + setare oră */}
-                {/* Confirmare șablon + setare oră */}
                 {selectedTemplate && (
                   <div className="flex flex-col sm:flex-row sm:items-center gap-2 pt-2.5 border-t border-[#202032]">
-                    {/* Header șablon selectat */}
                     <div className="flex items-center gap-1.5 shrink-0">
                       <span className="text-sm">{selectedTemplate.emoji}</span>
                       <span className="text-xs font-bold text-neutral-200 truncate max-w-[150px] sm:max-w-[130px]">
@@ -387,7 +360,6 @@ export const DayEditor = ({
                       </span>
                     </div>
 
-                    {/* Container input oră + buton adaugă */}
                     <div className="flex items-center gap-1.5 flex-1 w-full min-w-0">
                       <input
                         type="text"
