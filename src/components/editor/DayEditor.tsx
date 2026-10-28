@@ -60,9 +60,9 @@ export const DayEditor = ({
     setQuickTime('');
   };
 
-  const handleRemoveTemplate = (e: React.MouseEvent, templateId: string, templateTitle: string) => {
+  const handleRemoveTemplate = (e: React.MouseEvent, templateId: string) => {
     e.stopPropagation();
-    onDeleteTemplate(templateId, templateTitle);
+    onDeleteTemplate(templateId, '');
     if (selectedTemplate?.id === templateId) {
       setSelectedTemplate(null);
       setQuickTime('');
@@ -339,7 +339,7 @@ export const DayEditor = ({
 
                           <button
                             type="button"
-                            onClick={(e) => handleRemoveTemplate(e, tmpl.id, tmpl.title)}
+                            onClick={(e) => handleRemoveTemplate(e, tmpl.id)}
                             title={`Șterge "${tmpl.title}" din favorite`}
                             className="ml-1 p-0.5 rounded-md text-neutral-500 hover:text-red-400 hover:bg-red-500/15 transition-colors cursor-pointer"
                           >

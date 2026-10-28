@@ -68,10 +68,10 @@ export const ScheduleEditor = ({
     saveStoredEventTemplates(next);
   };
 
-  const handleDeleteTemplate = (templateId: string, templateTitle: string) => {
+  const handleDeleteTemplate = (templateId: string) => {
     const next = templates.filter((t) => t.id !== templateId);
-      setTemplates(next);
-      saveStoredEventTemplates(next);
+    setTemplates(next);
+    saveStoredEventTemplates(next);
   };
 
   return (
