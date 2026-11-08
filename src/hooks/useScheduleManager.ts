@@ -268,6 +268,27 @@ export function useScheduleManager() {
     }));
   };
 
+  const moveEvent = (dayId: string, eventId: string, direction: 'up' | 'down') => {
+    setSchedule((prev) => ({
+      ...prev,
+      days: prev.days.map((day) => {
+        if (day.id !== dayId) return day;
+
+        const eventIndex = day.events.findIndex((ev) => ev.id === eventId);
+        if (eventIndex === -1) return day;
+
+        const newEvents = [...day.events];
+        if (direction === 'up' && eventIndex > 0) {
+          [newEvents[eventIndex - 1], newEvents[eventIndex]] = [newEvents[eventIndex], newEvents[eventIndex - 1]];
+        } else if (direction === 'down' && eventIndex < newEvents.length - 1) {
+          [newEvents[eventIndex], newEvents[eventIndex + 1]] = [newEvents[eventIndex + 1], newEvents[eventIndex]];
+        }
+
+        return { ...day, events: newEvents };
+      }),
+    }));
+  };
+
   return {
     schedule,
     importStatus,
@@ -281,5 +302,6 @@ export function useScheduleManager() {
     addEvent,
     addEventFromTemplate,
     deleteEvent,
+    moveEvent,
   };
 }

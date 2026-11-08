@@ -21,6 +21,7 @@ interface ScheduleEditorProps {
   onAddEvent: (dayId: string) => void;
   onAddEventFromTemplate?: (dayId: string, template: EventTemplate, customTime?: string) => void;
   onDeleteEvent: (dayId: string, eventId: string) => void;
+  onMoveEvent: (dayId: string, eventId: string, direction: 'up' | 'down') => void;
   onImportExcel?: (file: File) => void;
   onResetSchedule?: () => void;
   importStatus?: ImportStatus;
@@ -38,6 +39,7 @@ export const ScheduleEditor = ({
   onAddEvent,
   onAddEventFromTemplate,
   onDeleteEvent,
+  onMoveEvent,
   onImportExcel,
   onResetSchedule,
   importStatus,
@@ -103,6 +105,7 @@ export const ScheduleEditor = ({
             onDeleteTemplate={handleDeleteTemplate}
             onUpdateEvent={onUpdateEvent}
             onDeleteEvent={onDeleteEvent}
+            onMoveEvent={onMoveEvent}
             onOpenEmojiPicker={(dayId, eventId, currentEmoji) =>
               setPickerTarget({ dayId, eventId, currentEmoji })
             }

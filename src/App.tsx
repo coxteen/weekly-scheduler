@@ -34,6 +34,7 @@ export default function App() {
     addEvent,
     addEventFromTemplate,
     deleteEvent,
+    moveEvent,
     importFromExcel,
     importStatus,
     resetToDefaultSchedule,
@@ -297,6 +298,7 @@ export default function App() {
               onAddEvent={addEvent}
               onAddEventFromTemplate={addEventFromTemplate}
               onDeleteEvent={deleteEvent}
+              onMoveEvent={moveEvent}
               paginationControls={paginationControls}
               exportControls={exportControls}
               onImportExcel={importFromExcel}

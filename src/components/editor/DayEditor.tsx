@@ -12,6 +12,8 @@ import {
   Zap,
   BookmarkPlus,
   X,
+  ArrowUp,
+  ArrowDown,
 } from 'lucide-react';
 import type { DaySchedule, ScheduleEvent } from '../../types/schedule';
 import type { EventTemplate } from '../../utils/eventTemplatesService';
@@ -27,6 +29,7 @@ interface DayEditorProps {
   onSaveTemplate: (event: ScheduleEvent) => void;
   onDeleteTemplate: (templateId: string, templateTitle: string) => void;
   onUpdateEvent: (dayId: string, eventId: string, fields: Partial<ScheduleEvent>) => void;
+  onMoveEvent: (dayId: string, eventId: string, direction: 'up' | 'down') => void;
   onDeleteEvent: (dayId: string, eventId: string) => void;
   onOpenEmojiPicker: (dayId: string, eventId: string, currentEmoji: string) => void;
 }
@@ -43,6 +46,7 @@ export const DayEditor = ({
   onDeleteTemplate,
   onUpdateEvent,
   onDeleteEvent,
+  onMoveEvent,
   onOpenEmojiPicker,
 }: DayEditorProps) => {
   const [showQuickMenu, setShowQuickMenu] = useState(false);
@@ -134,7 +138,7 @@ export const DayEditor = ({
               Niciun atelier configurat pentru această zi.
             </p>
           ) : (
-            day.events.map((event) => (
+            day.events.map((event, index) => (
               <div
                 key={event.id}
                 className={`p-3.5 rounded-xl border flex flex-col gap-3 transition-colors ${
@@ -166,6 +170,25 @@ export const DayEditor = ({
 
                   {/* Butoane PC */}
                   <div className="hidden md:flex items-center gap-1 shrink-0">
+                    <button
+                      type="button"
+                      disabled={index === 0}
+                      onClick={() => onMoveEvent(day.id, event.id, 'up')}
+                      className="p-2 rounded-lg text-neutral-400 hover:text-white hover:bg-[#202030] disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                      title="Mută mai sus"
+                    >
+                      <ArrowUp className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      disabled={index === day.events.length - 1}
+                      onClick={() => onMoveEvent(day.id, event.id, 'down')}
+                      className="p-2 rounded-lg text-neutral-400 hover:text-white hover:bg-[#202030] disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                      title="Mută mai jos"
+                    >
+                      <ArrowDown className="w-4 h-4" />
+                    </button>
+
                     <button
                       type="button"
                       onClick={() => onSaveTemplate(event)}
@@ -234,6 +257,23 @@ export const DayEditor = ({
 
                     {/* Butoane mobile */}
                     <div className="md:hidden flex items-center gap-1 shrink-0">
+                      <button
+                        type="button"
+                        disabled={index === 0}
+                        onClick={() => onMoveEvent(day.id, event.id, 'up')}
+                        className="h-8 w-8 flex items-center justify-center rounded-lg text-neutral-400 hover:text-white bg-[#202030] border border-[#2F2F45] disabled:opacity-30 disabled:cursor-not-allowed active:scale-95 transition-all cursor-pointer"
+                      >
+                        <ArrowUp className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        disabled={index === day.events.length - 1}
+                        onClick={() => onMoveEvent(day.id, event.id, 'down')}
+                        className="h-8 w-8 flex items-center justify-center rounded-lg text-neutral-400 hover:text-white bg-[#202030] border border-[#2F2F45] disabled:opacity-30 disabled:cursor-not-allowed active:scale-95 transition-all cursor-pointer"
+                      >
+                        <ArrowDown className="w-3.5 h-3.5" />
+                      </button>
+
                       <button
                         type="button"
                         onClick={() => onSaveTemplate(event)}
