@@ -156,22 +156,20 @@ export default function App() {
   };
 
   const paginationControls = (
-    <div className="flex flex-col justify-between h-full gap-2.5">
-      <div className="grid grid-cols-2 gap-1 bg-[#101018] p-1 rounded-xl border border-[#222234]">
-        {([2, 3] as SlideCount[]).map((count) => {
+    <div className="flex flex-col justify-between h-full gap-2.5 w-full">
+      {/* Rândul de sus: Număr total de slide-uri (Activ = Alb mat) */}
+      <div className="grid grid-cols-2 gap-1.5 bg-[#0B1120] border border-[#1E293B] rounded-xl p-1">
+        {[2, 3].map((count) => {
           const isSelected = slideCount === count;
           return (
             <button
               key={count}
               type="button"
-              onClick={() => {
-                setSlideCount(count);
-                setActivePageIndex(0);
-              }}
-              className={`py-2 text-xs font-bold rounded-lg transition-all cursor-pointer text-center ${
+              onClick={() => setSlideCount(count)}
+              className={`py-1.5 px-2 rounded-lg text-xs transition-all cursor-pointer ${
                 isSelected
-                  ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'text-neutral-400 hover:text-white hover:bg-[#1a1a28]'
+                  ? 'btn-subtle-white'
+                  : 'font-semibold text-slate-400 hover:text-slate-100 hover:bg-[#162032]'
               }`}
             >
               {count} Slide-uri
@@ -180,7 +178,8 @@ export default function App() {
         })}
       </div>
 
-      <div className="flex bg-[#101018] border border-[#222234] rounded-xl p-1 gap-1">
+      {/* Rândul de jos: Selectare slide activ (Activ = Cyan subtil) */}
+      <div className="flex bg-[#0B1120] border border-[#1E293B] rounded-xl p-1 gap-1.5">
         {pages.map((p, idx) => {
           const isSelected = safePageIndex === idx;
           return (
@@ -190,8 +189,8 @@ export default function App() {
               onClick={() => setActivePageIndex(idx)}
               className={`flex-1 py-2 text-sm font-black transition-all cursor-pointer rounded-lg text-center ${
                 isSelected
-                  ? 'bg-neutral-100 text-neutral-950 shadow-sm scale-[1.02]'
-                  : 'text-neutral-400 hover:text-white hover:bg-[#1a1a28]'
+                  ? 'btn-subtle-cyan'
+                  : 'text-slate-400 hover:text-slate-100 hover:bg-[#162032]'
               }`}
               title={`Afișează Slide ${p.pageNumber}`}
             >
@@ -216,14 +215,14 @@ export default function App() {
     >
       {/* 1. Bară navigare mobil (sub ecran xl) */}
       <div className="xl:hidden w-full max-w-lg mb-4 sticky top-2 z-40">
-        <div className="grid grid-cols-3 gap-1 bg-[#151522]/95 backdrop-blur-md p-1.5 rounded-2xl border border-[#262638] shadow-2xl">
+        <div className="grid grid-cols-3 gap-1.5 bg-[#0F172A]/95 backdrop-blur-md p-1.5 rounded-2xl border border-[#1E293B] shadow-2xl">
           <button
             type="button"
             onClick={() => setMobileView('editor')}
-            className={`flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs transition-all cursor-pointer ${
               mobileView === 'editor'
-                ? 'bg-indigo-600 text-white shadow-md'
-                : 'text-neutral-400 hover:text-white'
+                ? 'btn-subtle-cyan'
+                : 'font-bold text-slate-400 hover:text-slate-100 hover:bg-[#162032]'
             }`}
           >
             <PenTool className="w-3.5 h-3.5" />
@@ -233,10 +232,10 @@ export default function App() {
           <button
             type="button"
             onClick={() => setMobileView('preview')}
-            className={`flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs transition-all cursor-pointer ${
               mobileView === 'preview'
-                ? 'bg-indigo-600 text-white shadow-md'
-                : 'text-neutral-400 hover:text-white'
+                ? 'btn-subtle-cyan'
+                : 'font-bold text-slate-400 hover:text-slate-100 hover:bg-[#162032]'
             }`}
           >
             <Eye className="w-3.5 h-3.5" />
@@ -246,10 +245,10 @@ export default function App() {
           <button
             type="button"
             onClick={() => setMobileView('settings')}
-            className={`flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs transition-all cursor-pointer ${
               mobileView === 'settings'
-                ? 'bg-indigo-600 text-white shadow-md'
-                : 'text-neutral-400 hover:text-white'
+                ? 'btn-subtle-cyan'
+                : 'font-bold text-slate-400 hover:text-slate-100 hover:bg-[#162032]'
             }`}
           >
             <Sliders className="w-3.5 h-3.5" />

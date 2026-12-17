@@ -146,7 +146,13 @@ export const PosterSettingsPanel = ({
       max={max}
       step={step}
       unit={unit}
-      onChange={(val) => updateField(section, field, val as unknown as PosterCustomizableSettings[Section][Field])}
+      onChange={(val) =>
+        updateField(
+          section,
+          field,
+          val as unknown as PosterCustomizableSettings[Section][Field]
+        )
+      }
       onInteractionStart={onInteractionStart}
       onInteractionEnd={onInteractionEnd}
     />
@@ -155,11 +161,11 @@ export const PosterSettingsPanel = ({
   return (
     <div className="w-full flex flex-col gap-5 pb-6">
       {/* 0. PRESET MANAGER SECTION */}
-      <div className="flex flex-col gap-3 pb-4 border-b border-[#252538]/60">
+      <div className="flex flex-col gap-3 pb-4 border-b border-[#1E293B]">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5">
-            <Bookmark className="w-4 h-4 text-indigo-400" />
-            <span className="text-xs font-bold text-white tracking-wide">
+            <Bookmark className="w-4 h-4 text-[#38BDF8]" />
+            <span className="text-xs font-bold text-slate-100 tracking-wide">
               Profile de Setări
             </span>
           </div>
@@ -169,7 +175,7 @@ export const PosterSettingsPanel = ({
               type="button"
               onClick={onExportPresets}
               title="Exportă preseturi (JSON)"
-              className="p-1.5 rounded-lg text-neutral-400 hover:text-white hover:bg-[#181826] transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-[#162032] transition-colors cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
             </button>
@@ -177,7 +183,7 @@ export const PosterSettingsPanel = ({
               type="button"
               onClick={() => fileInputRef.current?.click()}
               title="Importă preseturi (JSON)"
-              className="p-1.5 rounded-lg text-neutral-400 hover:text-white hover:bg-[#181826] transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-[#162032] transition-colors cursor-pointer"
             >
               <Upload className="w-3.5 h-3.5" />
             </button>
@@ -196,7 +202,7 @@ export const PosterSettingsPanel = ({
           <select
             value={activePresetId}
             onChange={(e) => onSelectPreset(e.target.value)}
-            className="flex-1 bg-[#101018] border border-[#252538] rounded-xl px-3 py-2 text-xs text-white outline-none cursor-pointer focus:border-indigo-500 font-medium transition-colors"
+            className="flex-1 bg-[#0B1120] border border-[#1E293B] rounded-xl px-3 py-2 text-xs text-slate-100 outline-none cursor-pointer focus:border-[#38BDF8]/70 font-medium transition-colors"
           >
             {presets.map((preset) => (
               <option key={preset.id} value={preset.id}>
@@ -209,7 +215,11 @@ export const PosterSettingsPanel = ({
             type="button"
             onClick={() => setIsCreatingPreset(!isCreatingPreset)}
             title="Salvează ca profil nou"
-            className="p-2 rounded-xl bg-indigo-600/20 text-indigo-300 hover:bg-indigo-600 hover:text-white transition-all cursor-pointer border border-indigo-500/30 shrink-0"
+            className={`p-2 rounded-xl transition-all cursor-pointer shrink-0 ${
+              isCreatingPreset
+                ? 'btn-subtle-cyan'
+                : 'btn-subtle-dark text-[#38BDF8]'
+            }`}
           >
             <Plus className="w-4 h-4" />
           </button>
@@ -223,12 +233,12 @@ export const PosterSettingsPanel = ({
               placeholder="Nume profil..."
               value={newPresetName}
               onChange={(e) => setNewPresetName(e.target.value)}
-              className="flex-1 px-3 py-1.5 bg-[#101018] border border-indigo-500/50 rounded-xl text-xs text-white outline-none"
+              className="flex-1 px-3 py-1.5 bg-[#0B1120] border border-[#38BDF8]/50 rounded-xl text-xs text-slate-100 outline-none"
               autoFocus
             />
             <button
               type="submit"
-              className="px-3 py-1.5 bg-indigo-600 rounded-xl text-xs font-semibold text-white hover:bg-indigo-500 cursor-pointer transition-colors"
+              className="btn-subtle-cyan px-3 py-1.5 rounded-xl text-xs cursor-pointer"
             >
               Salvați
             </button>
@@ -236,7 +246,7 @@ export const PosterSettingsPanel = ({
         )}
 
         {/* Acțiuni pentru presetul selectat */}
-        <div className="flex items-center justify-between text-[11px] text-neutral-400 pt-0.5">
+        <div className="flex items-center justify-between text-[11px] text-slate-400 pt-0.5">
           {!activePreset?.isBuiltIn ? (
             <button
               type="button"
@@ -244,14 +254,14 @@ export const PosterSettingsPanel = ({
                 onUpdateActivePreset();
                 showNotification('Profil actualizat!');
               }}
-              className="flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 hover:text-slate-100 transition-colors cursor-pointer"
               title="Suprascrie cu setările curente"
             >
-              <Save className="w-3.5 h-3.5 text-indigo-400" />
+              <Save className="w-3.5 h-3.5 text-[#38BDF8]" />
               <span>Actualizează profilul</span>
             </button>
           ) : (
-            <span className="text-[11px] text-neutral-500 italic">Profil de sistem</span>
+            <span className="text-[11px] text-slate-500 italic">Profil de sistem</span>
           )}
 
           {!activePreset?.isBuiltIn && (
@@ -279,11 +289,11 @@ export const PosterSettingsPanel = ({
       </div>
 
       {/* HEADER AJUSTARE SLIDE CURENT */}
-      <div className="flex flex-col gap-2.5 pb-4 border-b border-[#252538]/60">
+      <div className="flex flex-col gap-2.5 pb-4 border-b border-[#1E293B]">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Sliders className="w-4 h-4 text-indigo-400" />
-            <h2 className="text-sm font-bold text-white tracking-wide">
+            <Sliders className="w-4 h-4 text-[#38BDF8]" />
+            <h2 className="text-sm font-bold text-slate-100 tracking-wide">
               Ajustare Slide {activePageIndex + 1}
             </h2>
           </div>
@@ -291,7 +301,7 @@ export const PosterSettingsPanel = ({
             type="button"
             onClick={handleReset}
             title="Resetează slide-ul curent la valorile implicite"
-            className="p-1.5 rounded-lg text-neutral-400 hover:text-white hover:bg-[#181826] transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-[#162032] transition-colors cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
           </button>
@@ -309,7 +319,7 @@ export const PosterSettingsPanel = ({
                   className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${
                     isJustCopied
                       ? 'bg-emerald-500/20 border border-emerald-500/40 text-emerald-300'
-                      : 'bg-[#101018] border border-[#252538] text-neutral-300 hover:border-indigo-500 hover:text-white'
+                      : 'btn-subtle-dark text-slate-300 hover:text-slate-100'
                   }`}
                 >
                   {isJustCopied ? (
@@ -319,7 +329,7 @@ export const PosterSettingsPanel = ({
                     </>
                   ) : (
                     <>
-                      <Copy className="w-3 h-3 text-indigo-400" />
+                      <Copy className="w-3 h-3 text-[#38BDF8]" />
                       <span>Copiază pe Slide {targetIdx + 1}</span>
                     </>
                   )}
@@ -331,8 +341,8 @@ export const PosterSettingsPanel = ({
       </div>
 
       {/* 1. LAYOUT GENERAL */}
-      <div className="flex flex-col gap-2.5 pb-4 border-b border-[#252538]/60">
-        <span className="text-[11px] font-bold text-indigo-300 uppercase tracking-wider">
+      <div className="flex flex-col gap-2.5 pb-4 border-b border-[#1E293B]">
+        <span className="text-[11px] font-bold text-[#38BDF8] uppercase tracking-wider">
           1. Layout General
         </span>
         <div className="flex flex-col gap-1">
@@ -344,8 +354,8 @@ export const PosterSettingsPanel = ({
       </div>
 
       {/* 2. HEADER */}
-      <div className="flex flex-col gap-2.5 pb-4 border-b border-[#252538]/60">
-        <span className="text-[11px] font-bold text-indigo-300 uppercase tracking-wider">
+      <div className="flex flex-col gap-2.5 pb-4 border-b border-[#1E293B]">
+        <span className="text-[11px] font-bold text-[#38BDF8] uppercase tracking-wider">
           2. Header (Antet)
         </span>
         <div className="flex flex-col gap-1">
@@ -357,8 +367,8 @@ export const PosterSettingsPanel = ({
       </div>
 
       {/* 3. DAY SECTION */}
-      <div className="flex flex-col gap-2.5 pb-4 border-b border-[#252538]/60">
-        <span className="text-[11px] font-bold text-indigo-300 uppercase tracking-wider">
+      <div className="flex flex-col gap-2.5 pb-4 border-b border-[#1E293B]">
+        <span className="text-[11px] font-bold text-[#38BDF8] uppercase tracking-wider">
           3. Secțiune Zi (Card)
         </span>
         <div className="flex flex-col gap-1">
@@ -372,7 +382,7 @@ export const PosterSettingsPanel = ({
 
       {/* 4. EVENT CARD */}
       <div className="flex flex-col gap-2.5">
-        <span className="text-[11px] font-bold text-indigo-300 uppercase tracking-wider">
+        <span className="text-[11px] font-bold text-[#38BDF8] uppercase tracking-wider">
           4. Eveniment Individual
         </span>
         <div className="flex flex-col gap-1">

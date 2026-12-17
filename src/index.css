@@ -15,12 +15,90 @@
 
 body {
   font-family: var(--font-sans);
-  background-color: #0a0a0f;
-  color: #f3f4f6;
+  background-color: #0b1120;
+  color: #f1f5f9;
   margin: 0;
   padding: 0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* =========================================================
+   SISTEM SUBTIL DE BUTOANE (Stil Referință, fără oboseală vizuală)
+   ========================================================= */
+.btn-subtle-cyan,
+.btn-subtle-white,
+.btn-subtle-dark,
+.btn-subtle-danger {
+  --btn-bg: #162032;
+  --btn-fg: #e2e8f0;
+  --btn-hover-bg: #1e293b;
+  --btn-border: #050a14;
+  --btn-shadow: rgba(15, 23, 42, 0.85);
+  --btn-hover-shadow: rgba(56, 189, 248, 0.45);
+  --btn-offset: 2px;
+
+  background-color: var(--btn-bg);
+  color: var(--btn-fg);
+  border: 1.5px solid var(--btn-border);
+  box-shadow: var(--btn-offset) var(--btn-offset) 0px var(--btn-shadow);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+}
+
+.btn-subtle-cyan:hover:not(:disabled),
+.btn-subtle-white:hover:not(:disabled),
+.btn-subtle-dark:hover:not(:disabled),
+.btn-subtle-danger:hover:not(:disabled) {
+  background-color: var(--btn-hover-bg);
+  transform: translate(-1px, -1px);
+  box-shadow: calc(var(--btn-offset) + 1px) calc(var(--btn-offset) + 1px) 0px var(--btn-hover-shadow);
+}
+
+.btn-subtle-cyan:active:not(:disabled),
+.btn-subtle-white:active:not(:disabled),
+.btn-subtle-dark:active:not(:disabled),
+.btn-subtle-danger:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 0px 0px 0px var(--btn-hover-shadow);
+}
+
+/* Acțiune principală (Cyan stil "Scanează OLX" / "Vezi pe OLX", temperat) */
+.btn-subtle-cyan {
+  --btn-bg: #38bdf8;
+  --btn-fg: #050a14;
+  --btn-hover-bg: #7dd3fc;
+  --btn-shadow: rgba(56, 189, 248, 0.55);
+  --btn-hover-shadow: rgba(56, 189, 248, 0.75);
+  font-weight: 700;
+}
+
+/* Tab activ / selecție secundară (Alb mat) */
+.btn-subtle-white {
+  --btn-bg: #f1f5f9;
+  --btn-fg: #050a14;
+  --btn-hover-bg: #ffffff;
+  --btn-shadow: rgba(241, 245, 249, 0.45);
+  --btn-hover-shadow: rgba(241, 245, 249, 0.7);
+  font-weight: 700;
+}
+
+/* Butoane neutre (stil "Setări", "Negociabil") */
+.btn-subtle-dark {
+  --btn-bg: #111827;
+  --btn-fg: #e2e8f0;
+  --btn-hover-bg: #162032;
+  --btn-shadow: #1e293b;
+  --btn-hover-shadow: rgba(56, 189, 248, 0.4);
+}
+
+/* Acțiuni destructive (stil "Invalid") */
+.btn-subtle-danger {
+  --btn-bg: #ef4444;
+  --btn-fg: #ffffff;
+  --btn-hover-bg: #f87171;
+  --btn-shadow: rgba(239, 68, 68, 0.4);
+  --btn-hover-shadow: rgba(239, 68, 68, 0.65);
+  font-weight: 700;
 }
 
 /* Ascundere scrollbar */

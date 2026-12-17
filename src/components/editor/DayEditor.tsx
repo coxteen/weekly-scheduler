@@ -75,25 +75,25 @@ export const DayEditor = ({
 
   return (
     <div
-      className={`border ${UI_THEME.radii.card} transition-all overflow-hidden border-[#28283C] ${
-        day.isEnabled ? 'bg-[#161622]' : 'bg-[#12121a]/60 opacity-60 border-dashed'
+      className={`border ${UI_THEME.radii.card} transition-all overflow-hidden border-[#1E293B] ${
+        day.isEnabled ? 'bg-[#0F172A]' : 'bg-[#0B1120]/70 opacity-60 border-dashed'
       }`}
     >
       {/* Antet Zi */}
-      <div className="flex items-center justify-between p-4 select-none hover:bg-[#1B1B2A] transition-colors">
+      <div className="flex items-center justify-between p-4 select-none hover:bg-[#162032] transition-colors">
         <div
           onClick={onToggleExpand}
           className="flex items-center gap-2.5 flex-1 cursor-pointer min-w-0"
         >
           <span
             className={`font-bold text-sm ${
-              day.isEnabled ? UI_THEME.text.primary : 'text-neutral-500 line-through'
+              day.isEnabled ? UI_THEME.text.primary : 'text-slate-500 line-through'
             }`}
           >
             {day.dayName}
           </span>
           <span className={`text-xs ${UI_THEME.text.muted}`}>
-            • {day.dayNumber} {day.monthName} ({day.events.length}{' '}
+            - {day.dayNumber} {day.monthName} ({day.events.length}{' '}
             {day.events.length === 1 ? 'atelier' : 'ateliere'})
           </span>
           {!day.isEnabled && (
@@ -114,7 +114,7 @@ export const DayEditor = ({
             className={`p-2 rounded-lg transition-colors cursor-pointer border ${
               day.isEnabled
                 ? 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30 hover:bg-emerald-500/20'
-                : 'text-neutral-500 bg-[#14141f] border-[#252538] hover:text-white hover:border-neutral-500'
+                : 'text-slate-500 bg-[#0B1120] border-[#1E293B] hover:text-slate-100 hover:border-slate-500'
             }`}
           >
             {day.isEnabled ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
@@ -123,7 +123,7 @@ export const DayEditor = ({
           <button
             type="button"
             onClick={onToggleExpand}
-            className="p-2 text-neutral-400 hover:text-white cursor-pointer"
+            className="p-2 text-slate-400 hover:text-slate-100 cursor-pointer"
           >
             {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
           </button>
@@ -132,7 +132,7 @@ export const DayEditor = ({
 
       {/* Corp Zi */}
       {isExpanded && (
-        <div className="p-4 border-t border-[#222234] flex flex-col gap-3.5">
+        <div className="p-4 border-t border-[#1E293B] flex flex-col gap-3.5">
           {day.events.length === 0 ? (
             <p className={`text-xs ${UI_THEME.text.muted} italic py-1`}>
               Niciun atelier configurat pentru această zi.
@@ -143,8 +143,8 @@ export const DayEditor = ({
                 key={event.id}
                 className={`p-3.5 rounded-xl border flex flex-col gap-3 transition-colors ${
                   event.isHighlighted
-                    ? 'bg-[#1e1c32] border-indigo-500/50 shadow-md ring-1 ring-indigo-500/20'
-                    : 'bg-[#1A1A28] border-[#2B2B3E]'
+                    ? 'bg-[#0C2233] border-[#38BDF8]/50 shadow-md ring-1 ring-[#38BDF8]/20'
+                    : 'bg-[#111827] border-[#1E293B]'
                 }`}
               >
                 {/* Rândul 1 */}
@@ -152,7 +152,7 @@ export const DayEditor = ({
                   <button
                     type="button"
                     onClick={() => onOpenEmojiPicker(day.id, event.id, event.emoji)}
-                    className="h-10 w-10 flex items-center justify-center border border-[#34344C] rounded-xl bg-[#232334] hover:bg-[#2C2C42] transition-colors shadow-xs shrink-0 cursor-pointer"
+                    className="h-10 w-10 flex items-center justify-center border border-[#334155] rounded-xl bg-[#0B1120] hover:bg-[#162032] transition-colors shadow-xs shrink-0 cursor-pointer"
                     title="Alege emoji Apple"
                   >
                     <AppleEmoji emoji={event.emoji} size={24} />
@@ -165,7 +165,7 @@ export const DayEditor = ({
                     onChange={(e) =>
                       onUpdateEvent(day.id, event.id, { title: e.target.value })
                     }
-                    className={`flex-1 text-xs md:text-sm font-bold border border-[#2F2F45] ${UI_THEME.radii.control} px-3 py-2 ${UI_THEME.backgrounds.input} ${UI_THEME.text.primary} outline-none ${UI_THEME.backgrounds.inputFocus}`}
+                    className={`flex-1 text-xs md:text-sm font-bold border border-[#1E293B] ${UI_THEME.radii.control} px-3 py-2 ${UI_THEME.backgrounds.input} ${UI_THEME.text.primary} outline-none ${UI_THEME.backgrounds.inputFocus}`}
                   />
 
                   {/* Butoane PC */}
@@ -174,7 +174,7 @@ export const DayEditor = ({
                       type="button"
                       disabled={index === 0}
                       onClick={() => onMoveEvent(day.id, event.id, 'up')}
-                      className="p-2 rounded-lg text-neutral-400 hover:text-white hover:bg-[#202030] disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                      className="p-2 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-[#162032] disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
                       title="Mută mai sus"
                     >
                       <ArrowUp className="w-4 h-4" />
@@ -183,7 +183,7 @@ export const DayEditor = ({
                       type="button"
                       disabled={index === day.events.length - 1}
                       onClick={() => onMoveEvent(day.id, event.id, 'down')}
-                      className="p-2 rounded-lg text-neutral-400 hover:text-white hover:bg-[#202030] disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                      className="p-2 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-[#162032] disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
                       title="Mută mai jos"
                     >
                       <ArrowDown className="w-4 h-4" />
@@ -192,7 +192,7 @@ export const DayEditor = ({
                     <button
                       type="button"
                       onClick={() => onSaveTemplate(event)}
-                      className="p-2 rounded-lg text-neutral-400 hover:text-indigo-300 hover:bg-[#202030] transition-colors cursor-pointer"
+                      className="p-2 rounded-lg text-slate-400 hover:text-[#38BDF8] hover:bg-[#162032] transition-colors cursor-pointer"
                       title="Salvează ca șablon favorit"
                     >
                       <BookmarkPlus className="w-4 h-4" />
@@ -208,7 +208,7 @@ export const DayEditor = ({
                       className={`p-2 rounded-lg transition-colors cursor-pointer ${
                         event.isHighlighted
                           ? 'text-amber-300 bg-amber-400/15 border border-amber-400/30 shadow-xs'
-                          : 'text-neutral-400 hover:text-amber-300 hover:bg-[#202030]'
+                          : 'text-slate-400 hover:text-amber-300 hover:bg-[#162032]'
                       }`}
                       title={
                         event.isHighlighted
@@ -222,7 +222,7 @@ export const DayEditor = ({
                     <button
                       type="button"
                       onClick={() => onDeleteEvent(day.id, event.id)}
-                      className="text-neutral-400 hover:text-red-400 p-2 hover:bg-red-500/10 rounded-lg transition-colors cursor-pointer"
+                      className="text-slate-400 hover:text-red-400 p-2 hover:bg-red-500/10 rounded-lg transition-colors cursor-pointer"
                       title="Șterge atelier"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -240,7 +240,7 @@ export const DayEditor = ({
                       onChange={(e) =>
                         onUpdateEvent(day.id, event.id, { feature: e.target.value })
                       }
-                      className={`w-full text-xs italic border border-[#2F2F45] ${UI_THEME.radii.control} px-3 py-2 ${UI_THEME.backgrounds.input} ${UI_THEME.text.primary} outline-none ${UI_THEME.backgrounds.inputFocus}`}
+                      className={`w-full text-xs italic border border-[#1E293B] ${UI_THEME.radii.control} px-3 py-2 ${UI_THEME.backgrounds.input} ${UI_THEME.text.primary} outline-none ${UI_THEME.backgrounds.inputFocus}`}
                     />
                   </div>
 
@@ -252,7 +252,7 @@ export const DayEditor = ({
                       onChange={(e) =>
                         onUpdateEvent(day.id, event.id, { time: e.target.value })
                       }
-                      className={`w-28 sm:w-36 md:w-auto md:flex-1 min-w-0 text-[11px] sm:text-xs border border-[#2F2F45] ${UI_THEME.radii.control} px-2 sm:px-3 py-2 ${UI_THEME.backgrounds.input} ${UI_THEME.text.primary} outline-none ${UI_THEME.backgrounds.inputFocus}`}
+                      className={`w-28 sm:w-36 md:w-auto md:flex-1 min-w-0 text-[11px] sm:text-xs border border-[#1E293B] ${UI_THEME.radii.control} px-2 sm:px-3 py-2 ${UI_THEME.backgrounds.input} ${UI_THEME.text.primary} outline-none ${UI_THEME.backgrounds.inputFocus}`}
                     />
 
                     {/* Butoane mobile */}
@@ -261,7 +261,7 @@ export const DayEditor = ({
                         type="button"
                         disabled={index === 0}
                         onClick={() => onMoveEvent(day.id, event.id, 'up')}
-                        className="h-8 w-8 flex items-center justify-center rounded-lg text-neutral-400 hover:text-white bg-[#202030] border border-[#2F2F45] disabled:opacity-30 disabled:cursor-not-allowed active:scale-95 transition-all cursor-pointer"
+                        className="h-8 w-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-100 bg-[#0B1120] border border-[#1E293B] disabled:opacity-30 disabled:cursor-not-allowed active:scale-95 transition-all cursor-pointer"
                       >
                         <ArrowUp className="w-3.5 h-3.5" />
                       </button>
@@ -269,7 +269,7 @@ export const DayEditor = ({
                         type="button"
                         disabled={index === day.events.length - 1}
                         onClick={() => onMoveEvent(day.id, event.id, 'down')}
-                        className="h-8 w-8 flex items-center justify-center rounded-lg text-neutral-400 hover:text-white bg-[#202030] border border-[#2F2F45] disabled:opacity-30 disabled:cursor-not-allowed active:scale-95 transition-all cursor-pointer"
+                        className="h-8 w-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-100 bg-[#0B1120] border border-[#1E293B] disabled:opacity-30 disabled:cursor-not-allowed active:scale-95 transition-all cursor-pointer"
                       >
                         <ArrowDown className="w-3.5 h-3.5" />
                       </button>
@@ -278,7 +278,7 @@ export const DayEditor = ({
                         type="button"
                         onClick={() => onSaveTemplate(event)}
                         title="Salvează ca favorit"
-                        className="h-8 w-8 flex items-center justify-center rounded-lg text-neutral-400 hover:text-indigo-300 bg-[#202030] border border-[#2F2F45] active:scale-95 transition-all cursor-pointer"
+                        className="h-8 w-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-[#38BDF8] bg-[#0B1120] border border-[#1E293B] active:scale-95 transition-all cursor-pointer"
                       >
                         <BookmarkPlus className="w-3.5 h-3.5" />
                       </button>
@@ -294,7 +294,7 @@ export const DayEditor = ({
                         className={`h-8 w-8 flex items-center justify-center rounded-lg border active:scale-95 transition-all cursor-pointer ${
                           event.isHighlighted
                             ? 'text-amber-300 bg-amber-400/20 border-amber-400/40 shadow-xs'
-                            : 'text-neutral-400 bg-[#202030] border-[#2F2F45] hover:text-amber-300'
+                            : 'text-slate-400 bg-[#0B1120] border-[#1E293B] hover:text-amber-300'
                         }`}
                       >
                         <Sparkles className="w-3.5 h-3.5" />
@@ -304,7 +304,7 @@ export const DayEditor = ({
                         type="button"
                         onClick={() => onDeleteEvent(day.id, event.id)}
                         title="Șterge atelier"
-                        className="h-8 w-8 flex items-center justify-center rounded-lg text-neutral-400 hover:text-red-400 bg-[#202030] border border-[#2F2F45] hover:bg-red-500/10 hover:border-red-500/30 active:scale-95 transition-all cursor-pointer"
+                        className="h-8 w-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-red-400 bg-[#0B1120] border border-[#1E293B] hover:bg-red-500/10 hover:border-red-500/30 active:scale-95 transition-all cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -321,7 +321,7 @@ export const DayEditor = ({
               <button
                 type="button"
                 onClick={() => onAddEvent(day.id)}
-                className="flex-1 flex items-center justify-center gap-2 py-2.5 border border-dashed border-[#34344C] rounded-xl text-xs font-semibold text-neutral-300 hover:bg-[#202030] hover:border-neutral-400 transition-colors cursor-pointer"
+                className="flex-1 flex items-center justify-center gap-2 py-2.5 border border-dashed border-[#334155] rounded-xl text-xs font-semibold text-slate-300 hover:bg-[#162032] hover:border-[#38BDF8]/60 hover:text-slate-100 transition-colors cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" /> Adaugă Atelier Nou
               </button>
@@ -329,10 +329,10 @@ export const DayEditor = ({
               <button
                 type="button"
                 onClick={() => setShowQuickMenu(!showQuickMenu)}
-                className={`flex items-center justify-center gap-1.5 px-3 py-2.5 border rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                className={`flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                   showQuickMenu
-                    ? 'bg-indigo-600 text-white border-indigo-500 shadow-md'
-                    : 'bg-[#181826] border-[#303048] text-indigo-300 hover:bg-[#222236]'
+                    ? 'btn-subtle-cyan'
+                    : 'btn-subtle-dark text-[#38BDF8]'
                 }`}
                 title="Adaugă din evenimentele favorite"
               >
@@ -343,18 +343,18 @@ export const DayEditor = ({
 
             {/* Meniu Quick Add */}
             {showQuickMenu && (
-              <div className="p-3 bg-[#11111a] border border-indigo-500/30 rounded-xl flex flex-col gap-2.5 animate-in fade-in duration-150">
+              <div className="p-3 bg-[#0B1120] border border-[#38BDF8]/30 rounded-xl flex flex-col gap-2.5 animate-in fade-in duration-150">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold text-indigo-300 uppercase tracking-wider">
+                  <span className="text-[11px] font-bold text-[#38BDF8] uppercase tracking-wider">
                     Alege Șablon Favorit
                   </span>
-                  <span className="text-[10px] text-neutral-500">
+                  <span className="text-[10px] text-slate-500">
                     Apasă pe X pentru a șterge din listă
                   </span>
                 </div>
 
                 {templates.length === 0 ? (
-                  <p className="text-xs text-neutral-500 italic py-1">
+                  <p className="text-xs text-slate-500 italic py-1">
                     Nu ai niciun șablon salvat. Poți adăuga apăsând pe pictograma de marcaj (Bookmark) din dreptul oricărui atelier.
                   </p>
                 ) : (
@@ -370,8 +370,8 @@ export const DayEditor = ({
                           }}
                           className={`group flex items-center gap-1.5 pl-2.5 pr-1.5 py-1.5 rounded-lg text-xs font-medium border transition-all cursor-pointer select-none ${
                             isSelected
-                              ? 'bg-indigo-600/30 border-indigo-500 text-white shadow-xs'
-                              : 'bg-[#181826] border-[#2a2a3e] text-neutral-300 hover:border-neutral-500'
+                              ? 'bg-[#38BDF8]/15 border-[#38BDF8] text-slate-100 shadow-xs'
+                              : 'bg-[#111827] border-[#1E293B] text-slate-300 hover:border-slate-500'
                           }`}
                         >
                           <span>{tmpl.emoji}</span>
@@ -381,7 +381,7 @@ export const DayEditor = ({
                             type="button"
                             onClick={(e) => handleRemoveTemplate(e, tmpl.id)}
                             title={`Șterge "${tmpl.title}" din favorite`}
-                            className="ml-1 p-0.5 rounded-md text-neutral-500 hover:text-red-400 hover:bg-red-500/15 transition-colors cursor-pointer"
+                            className="ml-1 p-0.5 rounded-md text-slate-500 hover:text-red-400 hover:bg-red-500/15 transition-colors cursor-pointer"
                           >
                             <X className="w-3 h-3" />
                           </button>
@@ -392,10 +392,10 @@ export const DayEditor = ({
                 )}
 
                 {selectedTemplate && (
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 pt-2.5 border-t border-[#202032]">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 pt-2.5 border-t border-[#1E293B]">
                     <div className="flex items-center gap-1.5 shrink-0">
                       <span className="text-sm">{selectedTemplate.emoji}</span>
-                      <span className="text-xs font-bold text-neutral-200 truncate max-w-[150px] sm:max-w-[130px]">
+                      <span className="text-xs font-bold text-slate-200 truncate max-w-[150px] sm:max-w-[130px]">
                         {selectedTemplate.title}
                       </span>
                     </div>
@@ -406,12 +406,12 @@ export const DayEditor = ({
                         placeholder="Interval orar (ex: 18:00 - 20:00)"
                         value={quickTime}
                         onChange={(e) => setQuickTime(e.target.value)}
-                        className="flex-1 min-w-0 px-2.5 py-1.5 text-[11px] sm:text-xs bg-[#1a1a28] border border-[#34344c] rounded-lg text-white outline-none focus:border-indigo-500"
+                        className="flex-1 min-w-0 px-2.5 py-1.5 text-[11px] sm:text-xs bg-[#111827] border border-[#1E293B] rounded-lg text-slate-100 outline-none focus:border-[#38BDF8]"
                       />
                       <button
                         type="button"
                         onClick={() => handleApplyTemplate(selectedTemplate)}
-                        className="shrink-0 px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white rounded-lg text-xs font-bold cursor-pointer transition-all shadow-sm"
+                        className="btn-subtle-cyan shrink-0 px-3 py-1.5 rounded-lg text-xs cursor-pointer"
                       >
                         Adaugă
                       </button>

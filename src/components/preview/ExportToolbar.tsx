@@ -55,7 +55,7 @@ export const ExportToolbar = ({
   return (
     <div className="flex flex-col justify-between h-full gap-3">
       {/* Selector format */}
-      <div className="grid grid-cols-3 gap-1 bg-[#101018] p-1 rounded-xl border border-[#222234]">
+      <div className="grid grid-cols-3 gap-1.5 bg-[#0B1120] p-1 rounded-xl border border-[#1E293B]">
         {FORMATS.map(({ id, label, Icon }) => {
           const isSelected = selectedFormat === id;
           return (
@@ -63,10 +63,10 @@ export const ExportToolbar = ({
               key={id}
               type="button"
               onClick={() => setSelectedFormat(id as ExportFormat)}
-              className={`flex items-center justify-center gap-1.5 py-2 px-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+              className={`flex items-center justify-center gap-1.5 py-2 px-1 rounded-lg text-xs transition-all cursor-pointer ${
                 isSelected
-                  ? 'bg-neutral-100 text-neutral-950 font-bold shadow-sm'
-                  : 'text-neutral-400 hover:text-white hover:bg-[#1a1a28]'
+                  ? 'btn-subtle-white'
+                  : 'font-semibold text-slate-400 hover:text-slate-100 hover:bg-[#162032]'
               }`}
             >
               <Icon className="w-3.5 h-3.5" />
@@ -81,7 +81,7 @@ export const ExportToolbar = ({
         type="button"
         disabled={isExporting}
         onClick={handleExecuteExport}
-        className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white disabled:opacity-50 transition-all cursor-pointer shadow-md shadow-indigo-600/20 active:scale-[0.98]"
+        className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs btn-subtle-cyan disabled:opacity-50 cursor-pointer"
       >
         {isExporting ? (
           <>
@@ -90,7 +90,7 @@ export const ExportToolbar = ({
           </>
         ) : (
           <>
-            <Download className="w-3.5 h-3.5" />
+            <Download className="w-3.5 h-3.5 stroke-[2.5]" />
             <span>Descarcă Slide {activePageIndex + 1}</span>
           </>
         )}

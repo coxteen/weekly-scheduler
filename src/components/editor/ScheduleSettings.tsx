@@ -42,8 +42,7 @@ export const ScheduleSettings = ({
   const isLoading = importStatus?.state === 'loading';
 
   return (
-    <div className="w-full flex flex-col gap-3 pb-6 border-b border-[#252538]/60">
-      
+    <div className="w-full flex flex-col gap-3 pb-6 border-b border-[#1E293B]">
       {/* Input nativ ascuns pentru fișier */}
       <input
         ref={fileInputRef}
@@ -54,38 +53,36 @@ export const ScheduleSettings = ({
       />
 
       <div className="flex flex-col gap-3 w-full">
-        
         {/* RÂNDUL 1: Data + Opțiunea de An (Desktop & Mobil) */}
         <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
-          
-          {/* Componenta 1: Data + Toggle An - Single Layer */}
-          <div className="bg-[#151522] rounded-2xl p-2.5 sm:p-3 flex items-center gap-2.5 flex-1 shadow-sm">
+          {/* Componenta 1: Data + Toggle An */}
+          <div className="bg-[#0F172A] border border-[#1E293B] rounded-2xl p-2.5 sm:p-3 flex items-center gap-2.5 flex-1 shadow-sm">
             <input
               type="date"
               value={schedule.startDate}
               onChange={(e) => onStartDateChange(e.target.value)}
-              className={`w-full sm:w-auto flex-1 ${UI_THEME.radii.control} px-3.5 py-2 text-sm bg-[#101018] ${UI_THEME.text.primary} outline-none scheme-dark cursor-pointer text-center font-mono font-medium hover:bg-[#181824] transition-colors`}
+              className={`w-full sm:w-auto flex-1 ${UI_THEME.radii.control} px-3.5 py-2 text-sm bg-[#0B1120] border border-[#1E293B] ${UI_THEME.text.primary} outline-none ${UI_THEME.backgrounds.inputFocus} scheme-dark cursor-pointer text-center font-mono font-medium hover:bg-[#162032] transition-colors`}
             />
 
-            <label className="flex items-center gap-2 px-3.5 py-2 bg-[#101018] rounded-xl cursor-pointer select-none text-xs font-semibold text-neutral-200 hover:bg-[#181824] transition-colors shrink-0">
+            <label className="flex items-center gap-2 px-3.5 py-2 bg-[#0B1120] border border-[#1E293B] rounded-xl cursor-pointer select-none text-xs font-semibold text-slate-200 hover:bg-[#162032] transition-colors shrink-0">
               <span>+ An</span>
               <input
                 type="checkbox"
                 checked={Boolean(schedule.includeYear)}
                 onChange={(e) => onIncludeYearChange?.(e.target.checked)}
-                className="w-4 h-4 rounded bg-[#151522] accent-indigo-500 cursor-pointer"
+                className="w-4 h-4 rounded bg-[#111827] accent-[#38BDF8] cursor-pointer"
               />
             </label>
           </div>
 
           {/* Butoanele Import & Reset pe Desktop */}
-          <div className="hidden md:flex bg-[#151522] rounded-2xl p-2.5 sm:p-3 items-center gap-2 shadow-sm">
+          <div className="hidden md:flex bg-[#0F172A] border border-[#1E293B] rounded-2xl p-2.5 sm:p-3 items-center gap-2 shadow-sm">
             <button
               type="button"
               disabled={isLoading}
               onClick={() => fileInputRef.current?.click()}
               title="Încarcă orar din Excel (.xlsx)"
-              className="flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-[#101018] hover:bg-[#1a1a2b] text-xs font-semibold text-neutral-200 transition cursor-pointer disabled:opacity-50 shrink-0"
+              className="btn-subtle-dark flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-200 cursor-pointer disabled:opacity-50 shrink-0"
             >
               {isLoading ? (
                 <Loader2 className="w-4 h-4 text-emerald-400 animate-spin" />
@@ -99,7 +96,7 @@ export const ScheduleSettings = ({
               type="button"
               onClick={onResetSchedule}
               title="Resetează programul la datele inițiale"
-              className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#101018] hover:bg-[#1a1a2b] text-xs font-semibold text-neutral-300 hover:text-amber-200 transition cursor-pointer shrink-0"
+              className="btn-subtle-dark flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-amber-200 cursor-pointer shrink-0"
             >
               <RotateCcw className="w-3.5 h-3.5 text-amber-400" />
               <span>Reset</span>
@@ -109,9 +106,8 @@ export const ScheduleSettings = ({
 
         {/* SECȚIUNEA 2: Culori pe Desktop / Rândurile 2-5 pe Mobil */}
         <div className="flex flex-col md:grid md:grid-cols-12 gap-3 items-stretch w-full">
-          
-          {/* Selectorul de Culori - Perfect centrat pe PC și aliniat pe mobil */}
-          <div className="order-1 md:order-none md:col-span-4 bg-[#151522] rounded-2xl p-2.5 sm:p-3 flex items-center justify-center shadow-sm min-h-[64px] md:min-h-[84px]">
+          {/* Selectorul de Culori */}
+          <div className="order-1 md:order-none md:col-span-4 bg-[#0F172A] border border-[#1E293B] rounded-2xl p-2.5 sm:p-3 flex items-center justify-center shadow-sm min-h-[64px] md:min-h-[84px]">
             <div
               className="flex flex-nowrap items-center justify-center gap-3 overflow-x-auto py-2.5 md:py-3.5 md:grid md:justify-center md:justify-items-center md:gap-x-4 md:gap-y-2 w-full md:w-auto"
               style={{
@@ -126,7 +122,7 @@ export const ScheduleSettings = ({
                       onClick={() => onThemeChange(theme)}
                       className={`w-5 h-5 rounded-full transition-all duration-150 hover:scale-115 cursor-pointer ${
                         isSelected
-                          ? 'ring-2 ring-indigo-400 ring-offset-2 ring-offset-[#151522] scale-105'
+                          ? 'ring-2 ring-[#38BDF8] ring-offset-2 ring-offset-[#0F172A] scale-105'
                           : 'opacity-75 hover:opacity-100'
                       }`}
                       style={{ backgroundColor: theme.backgroundColor }}
@@ -139,14 +135,14 @@ export const ScheduleSettings = ({
             </div>
           </div>
 
-          {/* MOBIL RÂNDUL 3: Import Excel + Reset (Vizibil doar pe mobil) */}
-          <div className="order-2 md:hidden bg-[#151522] rounded-2xl p-2.5 flex items-center gap-2 shadow-sm">
+          {/* MOBIL RÂNDUL 3: Import Excel + Reset */}
+          <div className="order-2 md:hidden bg-[#0F172A] border border-[#1E293B] rounded-2xl p-2.5 flex items-center gap-2 shadow-sm">
             <button
               type="button"
               disabled={isLoading}
               onClick={() => fileInputRef.current?.click()}
               title="Încarcă orar din Excel (.xlsx)"
-              className="flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-[#101018] hover:bg-[#1a1a2b] text-xs font-semibold text-neutral-200 transition cursor-pointer disabled:opacity-50"
+              className="btn-subtle-dark flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-slate-200 cursor-pointer disabled:opacity-50"
             >
               {isLoading ? (
                 <Loader2 className="w-4 h-4 text-emerald-400 animate-spin" />
@@ -160,47 +156,44 @@ export const ScheduleSettings = ({
               type="button"
               onClick={onResetSchedule}
               title="Resetează programul la datele inițiale"
-              className="flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-[#101018] hover:bg-[#1a1a2b] text-xs font-semibold text-neutral-300 hover:text-amber-200 transition cursor-pointer"
+              className="btn-subtle-dark flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-amber-200 cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5 text-amber-400" />
               <span>Reset</span>
             </button>
           </div>
 
-          {/* MOBIL RÂNDUL 4 / DESKTOP: Coloana 2 - Slide-uri */}
-          <div className="order-3 md:order-none md:col-span-4 bg-[#151522] rounded-2xl p-2.5 sm:p-3 flex items-center justify-center shadow-sm [&>*]:w-full">
+          {/* Slide-uri */}
+          <div className="order-3 md:order-none md:col-span-4 bg-[#0F172A] border border-[#1E293B] rounded-2xl p-2.5 sm:p-3 flex items-center justify-center shadow-sm [&>*]:w-full">
             {paginationControls}
           </div>
 
-          {/* MOBIL RÂNDUL 5 / DESKTOP: Coloana 3 - Export */}
-          <div className="order-4 md:order-none md:col-span-4 bg-[#151522] rounded-2xl p-2.5 sm:p-3 flex items-center justify-center shadow-sm [&>*]:w-full">
+          {/* Export */}
+          <div className="order-4 md:order-none md:col-span-4 bg-[#0F172A] border border-[#1E293B] rounded-2xl p-2.5 sm:p-3 flex items-center justify-center shadow-sm [&>*]:w-full">
             {exportControls}
           </div>
-
         </div>
-
       </div>
 
       {/* Banner de feedback */}
       {importStatus && importStatus.state !== 'idle' && (
         <div
-          className={`flex items-center justify-between gap-3 px-4 py-2 rounded-xl text-xs font-medium transition-all ${
+          className={`flex items-center justify-between gap-3 px-4 py-2 rounded-xl border text-xs font-medium transition-all ${
             importStatus.state === 'success'
-              ? 'bg-emerald-950/60 text-emerald-200'
+              ? 'bg-emerald-950/50 border-emerald-500/30 text-emerald-200'
               : importStatus.state === 'error'
-              ? 'bg-red-950/60 text-red-200'
-              : 'bg-indigo-950/60 text-indigo-200'
+              ? 'bg-red-950/50 border-red-500/30 text-red-200'
+              : 'bg-[#0C2A3E] border-[#38BDF8]/30 text-[#7DD3FC]'
           }`}
         >
           <div className="flex items-center gap-2">
             {importStatus.state === 'success' && <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />}
             {importStatus.state === 'error' && <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />}
-            {importStatus.state === 'loading' && <Loader2 className="w-4 h-4 text-indigo-400 animate-spin shrink-0" />}
+            {importStatus.state === 'loading' && <Loader2 className="w-4 h-4 text-[#38BDF8] animate-spin shrink-0" />}
             <span>{importStatus.message}</span>
           </div>
         </div>
       )}
-
     </div>
   );
 };
