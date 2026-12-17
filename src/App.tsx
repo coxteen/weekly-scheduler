@@ -159,13 +159,16 @@ export default function App() {
     <div className="flex flex-col justify-between h-full gap-2.5 w-full">
       {/* Rândul de sus: Număr total de slide-uri (Activ = Alb mat) */}
       <div className="grid grid-cols-2 gap-1.5 bg-[#0B1120] border border-[#1E293B] rounded-xl p-1">
-        {[2, 3].map((count) => {
+        {([2, 3] as SlideCount[]).map((count) => {
           const isSelected = slideCount === count;
           return (
             <button
               key={count}
               type="button"
-              onClick={() => setSlideCount(count)}
+              onClick={() => {
+                setSlideCount(count);
+                setActivePageIndex(0);
+              }}
               className={`py-1.5 px-2 rounded-lg text-xs transition-all cursor-pointer ${
                 isSelected
                   ? 'btn-subtle-white'
